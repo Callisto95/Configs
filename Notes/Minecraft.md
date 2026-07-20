@@ -1,5 +1,15 @@
 # Minecraft
 
+## Launch Parameters
+
+For modern Java versions:
+
+`-XX:+UnlockExperimentalVMOptions -XX:+UseCompactObjectHeaders -XX:+UseZGC`
+
+For older Java versions:
+
+`-XX:+UnlockExperimentalVMOptions -XX:+UseZGC -XX:+ZGenerational`
+
 ## Wayland
 
 > [!NOTE]
