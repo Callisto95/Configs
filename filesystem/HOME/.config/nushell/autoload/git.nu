@@ -18,7 +18,20 @@ def "git-complete branch" []: nothing -> list<string> {
 }
 
 
-
+# change git remote from UnknownUser to Callisto
+def updateGitRemote []: nothing -> nothing {
+	let result = git rev-parse --is-inside-work-tree err> /dev/null | complete
+	
+	if $result.exit_code != 0 {
+		print "not in a git repository"
+		return null
+	}
+	
+	git remote get-url origin | sed 's/UnknownUser/Callisto/g' | xargs git remote set-url origin
+	
+	print "URL updated, checking";
+	git remote get-url origin
+}
 # clear, then git status
 def sc [path: string = ".", --all (-a)]: nothing -> nothing {
 	clear;
