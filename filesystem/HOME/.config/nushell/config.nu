@@ -17,9 +17,7 @@
 # You can remove these comments if you want or leave
 # them for future reference.
 
-use std/util "path add"
-
-$env.config.buffer_editor = "kate"
+$env.config.buffer_editor = "micro"
 $env.config.show_banner = false
 
 $env.config.datetime_format.normal = "%Y-%m-%d %H:%M-%S"
@@ -28,7 +26,7 @@ $env.config.datetime_format.table = "%Y-%m-%d %H:%M-%S"
 $env.config.display_errors.exit_code = true
 
 # use 'keybinds listen'
-$env.config.keybindings = [
+$env.config.keybindings ++= [
 	# CTRL + backspace
 	{
 		name: delete_word
@@ -40,11 +38,6 @@ $env.config.keybindings = [
 		}
 	},
 ]
-
-# better tab completions
-# see env.nu -> must be generated before this file
-# otherwise Nu refuses to load
-source ~/.cache/carapace/init.nu
 
 # change git remote from UnknownUser to Callisto
 def updateGitRemote []: nothing -> nothing {
@@ -60,5 +53,10 @@ def updateGitRemote []: nothing -> nothing {
 	print "URL updated, checking";
 	git remote get-url origin
 }
+
+# better tab completions
+# see env.nu -> must be generated before this file
+# otherwise Nu refuses to load
+source ~/.cache/carapace/init.nu
 
 oh-my-posh init nu --config ~/.config/posh.json
