@@ -9,9 +9,13 @@ local config = {}
 -- https://wezterm.org/config/lua/config/hyperlink_rules.html
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
 
-config.warn_about_missing_glyphs = false
+config.warn_about_missing_glyphs = true
 
-config.font = wezterm.font("Fira Code Nerd Font")
+config.detect_password_input = false -- for some reason this broke and shows a missing glyph symbol
+config.font = wezterm.font_with_fallback {
+    "FiraCode Nerd Font",
+    "Fira Code",
+}
 config.font_size = 19
 
 -- this scrolls tabs *anywhere*
