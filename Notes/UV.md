@@ -10,8 +10,9 @@ uv has a huge number of [environment variables](https://docs.astral.sh/uv/refere
 I'm currently using these:
 
 ```conf
-# don't copy packages, use symlink to a global cache
-UV_LINK_MODE=symlink
+# "clone" is either hardlink or copy
+# don't symlink! that makes venv's dependent on the cache!
+UV_LINK_MODE=clone
 # compile the bytecode of downloads and scripts to improve runtime performance
 UV_COMPILE_BYTECODE=1
 # never link against the system Python, always isolate the environment
@@ -42,6 +43,8 @@ To prevent this, either
 | `--bare`       | Basically nothing. Just a `pyproject.toml` with 3 lines. Don't use unless you know why you need it. |
 
 The last mode decides what is used, e.g. `uv init --app --package` creates a package.
+
+More recent versions need `--app --no-package` for an app layout.
 
 ## \_\_main\_\_.py
 
